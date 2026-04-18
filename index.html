@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🎈 生日快乐</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      padding: 16px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 32px 24px 40px;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 12vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff4e0;
+      text-shadow: 0 6px 12px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 215, 0, 0.6);
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .cake-emoji {
+      font-size: 4.2rem;
+      line-height: 1.2;
+      filter: drop-shadow(0 10px 8px rgba(0,0,0,0.2));
+      margin-bottom: 8px;
+    }
+
+    .message {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #fef9e8;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      margin: 18px 0 22px;
+      padding: 0 8px;
+    }
+
+    .balloons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 10px;
+    }
+
+    .balloon {
+      font-size: 3.2rem;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.2));
+      animation: float 3.5s infinite ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    .balloon:nth-child(1) { animation-delay: 0s; }
+    .balloon:nth-child(2) { animation-delay: 0.6s; font-size: 3.6rem; }
+    .balloon:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: rgba(255, 255, 245, 0.9);
+      font-size: 1rem;
+      font-weight: 400;
+      border-top: 1px dashed rgba(255,255,240,0.4);
+      padding-top: 20px;
+      letter-spacing: 1px;
+    }
+
+    .small-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    button {
+      background: rgba(255, 240, 180, 0.3);
+      border: 1.5px solid #ffe8b5;
+      color: #fff7e6;
+      padding: 10px 24px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      margin-top: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      background: rgba(255, 235, 140, 0.5);
+      border-color: #ffd966;
+      color: #1e1a0f;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="cake-emoji">🎂✨</div>
+    <h1>生日快乐</h1>
+    <div class="balloons">
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+    </div>
+    <div class="message">
+      愿你眼里有光，心中有爱 ✨<br>
+      新的一岁，平安喜乐 🍰
+    </div>
+    <div class="footer">
+      ·  Happy Birthday  ·<br>
+      <span class="small-note">🎁 专属于你的这一天</span>
+    </div>
+    <!-- 简单小彩蛋：点击卡片播放祝福音效（不自动播放，避免浏览器限制） -->
+    <button id="surpriseBtn">🎵 点我收下祝福</button>
+  </div>
+
+  <script>
+    (function() {
+      // 极简交互：点击按钮显示一句随机祝福（也可以配合震动/声音，但为避免自动播放被禁，只用视觉反馈）
+      const messages = [
+        '🎂 永远年轻，永远热泪盈眶', 
+        '🍀 好运相伴，万事胜意', 
+        '🌟 今天你就是宇宙的中心',
+        '🕯️ 许个愿吧，一定会实现',
+        '💖 被爱包围，永远快乐'
+      ];
+      const btn = document.getElementById('surpriseBtn');
+      const messageDiv = document.querySelector('.message');
+      
+      btn.addEventListener('click', function() {
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        // 临时更新祝福语，但保留原内容结构（可恢复）
+        const originalHTML = messageDiv.innerHTML;
+        messageDiv.innerHTML = randomMsg + '<br><span style="font-size:0.9rem; opacity:0.9;">✨ 生日快乐 ✨</span>';
+        messageDiv.style.transition = '0.2s';
+        
+        // 按钮反馈
+        btn.textContent = '🎁 收到祝福啦';
+        setTimeout(() => {
+          btn.textContent = '🎵 再点一次';
+        }, 1200);
+        
+        // 3秒后恢复原消息（温柔一点）
+        setTimeout(() => {
+          messageDiv.innerHTML = originalHTML;
+        }, 3000);
+      });
+
+      // 移动端轻触反馈（可选震动）
+      if (navigator.vibrate) {
+        btn.addEventListener('touchstart', () => navigator.vibrate(20));
+      }
+    })();
+  </script>
+</body>
+</html>
